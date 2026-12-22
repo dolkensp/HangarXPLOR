@@ -349,7 +349,7 @@ Full list of filter values:
 
 - Returns the original list unchanged if `term` is fewer than 2 characters.
 - Fuse configuration: `tokenize: true`, `matchAllTokens: true`, `threshold: 0.3`,
-  keys `["sortName", "shipName", "originalName"]`.
+  keys `["sortName", "ship_name"]`.
 - The result is sorted by Fuse score (best match first).
 - Also generates an autocomplete suggestion string from the best-matching item,
   stored for `SearchBox.js` to display.
