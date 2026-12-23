@@ -22,17 +22,23 @@ HangarXPLOR.Search = function(list, term)
     distance: 100,
     maxPatternLength: 32,
     minMatchCharLength: 3,
-    keys: [ "sortName", "shipName", "originalName" ]});
+    // ship_name keeps nicknamed ships findable by model: their sortName only has the nickname
+    keys: [ "sortName", "ship_name" ]});
   
   var modified = fuse.search(term);
   
   modified = modified.map(function(e) { e.item.similarityScore = e.score; return e.item; });
   
-  if (modified.length > 0) HangarXPLOR._suggestion = modified[0].sortName;
+  HangarXPLOR._suggestion = modified.length > 0 ? modified[0].sortName : '';
   
   return modified;
 }
 
 HangarXPLOR.SearchSuggestion = function(list, term) {
-  return term + HangarXPLOR._suggestion.substr(HangarXPLOR._suggestion.toLowerCase().indexOf(term.toLowerCase()) + term.length);
+  var index = HangarXPLOR._suggestion.toLowerCase().indexOf(term.toLowerCase());
+
+  // Fuzzy matches (typos, model names of nicknamed ships) don't contain the term, so there is nothing to complete
+  if (index === -1) return term;
+
+  return term + HangarXPLOR._suggestion.substr(index + term.length);
 }
